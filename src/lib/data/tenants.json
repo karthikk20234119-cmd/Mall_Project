@@ -1,0 +1,45 @@
+{
+  "categoryBreakdown": [
+    { "category": "Entertainment & Attractions", "percentage": 35, "color": "#c9a84c" },
+    { "category": "Fashion & Apparel", "percentage": 28, "color": "#e0c97f" },
+    { "category": "Food & Beverage", "percentage": 22, "color": "#a68a3a" },
+    { "category": "Lifestyle & Specialty", "percentage": 10, "color": "#8b7355" },
+    { "category": "Health & Wellness", "percentage": 5, "color": "#d4c5a0" }
+  ],
+  "occupancyRate": 87,
+  "luxuryBrands": [
+    "Hermès", "Saks Fifth Avenue", "Tiffany & Co.", "Dolce & Gabbana",
+    "Saint Laurent", "Balenciaga", "Zara", "H&M", "Uniqlo",
+    "Primark", "IT'SUGAR", "Toys\"R\"Us", "American Girl",
+    "Lululemon", "Sephora", "MAC Cosmetics"
+  ],
+  "featured": [
+    {
+      "name": "Hermès",
+      "category": "luxury",
+      "featured": true,
+      "description": "The iconic French maison, offering leather goods, silk, and ready-to-wear in a 5,400 sq ft flagship.",
+      "logoPlaceholder": "H"
+    },
+    {
+      "name": "Saks Fifth Avenue",
+      "category": "luxury",
+      "featured": true,
+      "description": "The legendary department store, curating the finest in fashion, beauty, and home across two floors.",
+      "logoPlaceholder": "S"
+    },
+    {
+      "name": "Zara",
+      "category": "mid-tier",
+      "featured": true,
+      "description": "The world's largest Zara flagship — 32,000 sq ft of fast fashion excellence with exclusive collections.",
+      "logoPlaceholder": "Z"
+    }
+  ],
+  "anchorTenants": [
+    "Hermès", "Saks Fifth Avenue", "Zara", "H&M", "Primark",
+    "Uniqlo", "Sephora", "Lululemon", "Dolce & Gabbana",
+    "Tiffany & Co.", "Saint Laurent", "Balenciaga",
+    "American Girl", "IT'SUGAR", "Toys\"R\"Us"
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "totalConcepts": 100,
+  "cuisineCategories": 15,
+  "categories": [
+    { "id": "fine-dining", "label": "Fine Dining", "icon": "Wine" },
+    { "id": "casual", "label": "Casual Dining", "icon": "UtensilsCrossed" },
+    { "id": "fast-casual", "label": "Fast Casual", "icon": "Sandwich" },
+    { "id": "bar-lounge", "label": "Bar & Lounge", "icon": "GlassWater" },
+    { "id": "dessert", "label": "Desserts & Sweets", "icon": "IceCream" },
+    { "id": "international", "label": "International", "icon": "Globe" }
+  ],
+  "restaurants": [
+    {
+      "name": "American Brasserie",
+      "category": "fine-dining",
+      "description": "Elevated American cuisine in a sophisticated setting with seasonal menus and an extensive wine program.",
+      "cuisine": "American Contemporary",
+      "priceRange": "$$$$"
+    },
+    {
+      "name": "Carpaccio",
+      "category": "fine-dining",
+      "description": "Authentic Italian fine dining featuring handmade pasta, imported ingredients, and a curated Italian wine list.",
+      "cuisine": "Italian",
+      "priceRange": "$$$$"
+    },
+    {
+      "name": "The Cheesecake Factory",
+      "category": "casual",
+      "description": "Beloved American dining with an extensive menu of over 250 selections and legendary cheesecakes.",
+      "cuisine": "American",
+      "priceRange": "$$"
+    },
+    {
+      "name": "Shake Shack",
+      "category": "fast-casual",
+      "description": "Premium burgers, crinkle-cut fries, and hand-spun shakes made with the finest ingredients.",
+      "cuisine": "American Burgers",
+      "priceRange": "$$"
+    },
+    {
+      "name": "Blu Alehouse",
+      "category": "bar-lounge",
+      "description": "Craft cocktails, local brews, and elevated bar fare in a vibrant, modern atmosphere.",
+      "cuisine": "American Gastropub",
+      "priceRange": "$$"
+    },
+    {
+      "name": "Häagen-Dazs",
+      "category": "dessert",
+      "description": "Iconic premium ice cream crafted from the finest ingredients — scoops, sundaes, and signature creations.",
+      "cuisine": "Ice Cream & Desserts",
+      "priceRange": "$"
+    },
+    {
+      "name": "Din Tai Fung",
+      "category": "international",
+      "description": "World-renowned Taiwanese restaurant famous for its meticulously crafted xiaolongbao soup dumplings.",
+      "cuisine": "Taiwanese",
+      "priceRange": "$$$"
+    },
+    {
+      "name": "Poke Lab",
+      "category": "fast-casual",
+      "description": "Fresh, customizable Hawaiian poke bowls with sustainably sourced fish and vibrant toppings.",
+      "cuisine": "Hawaiian-Japanese",
+      "priceRange": "$$"
+    },
+    {
+      "name": "Black Tap Craft Burgers & Shakes",
+      "category": "casual",
+      "description": "Instagram-famous CrazyShakes and award-winning craft burgers in an energetic urban setting.",
+      "cuisine": "American Burgers",
+      "priceRange": "$$"
+    }
+  ]
+}

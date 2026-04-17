@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mise.vercel.app/sitemap.xml

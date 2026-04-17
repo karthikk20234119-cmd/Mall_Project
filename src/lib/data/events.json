@@ -1,0 +1,48 @@
+{
+  "pastEvents": [
+    { "name": "Taylor Swift — Album Launch Activation", "brand": "Universal Music", "type": "Music" },
+    { "name": "Amazon Prime Day Live Experience", "brand": "Amazon", "type": "Brand Activation" },
+    { "name": "WWE SummerSlam Fan Fest", "brand": "WWE", "type": "Sports Entertainment" },
+    { "name": "Marvel Universe Live!", "brand": "Marvel / Disney", "type": "Live Show" },
+    { "name": "New York Fashion Week Satellite Show", "brand": "NYFW", "type": "Fashion" },
+    { "name": "Red Bull Flugtag — Indoor Edition", "brand": "Red Bull", "type": "Extreme Sports" },
+    { "name": "BTS Pop-Up Store", "brand": "HYBE", "type": "K-Pop" },
+    { "name": "Nickelodeon SlimeFest", "brand": "Nickelodeon", "type": "Family" }
+  ],
+  "venues": [
+    {
+      "venue": "Performing Arts Center",
+      "capacity": "3,000 seats",
+      "sqft": "50,000",
+      "features": ["Concert-grade sound system", "Broadway-ready staging", "VIP suites & green rooms", "Full AV production capabilities"]
+    },
+    {
+      "venue": "Expo Hall",
+      "capacity": "5,000 standing",
+      "sqft": "75,000",
+      "features": ["Column-free open floor", "Loading dock access", "Configurable partitions", "High-speed WiFi & AV"]
+    },
+    {
+      "venue": "IMAX Theater",
+      "capacity": "300 seats",
+      "sqft": "12,000",
+      "features": ["Dual-laser 4K IMAX projection", "12-channel immersive audio", "Private screening bookings", "Corporate presentation mode"]
+    },
+    {
+      "venue": "Atrium Grand Hall",
+      "capacity": "2,000 standing",
+      "sqft": "35,000",
+      "features": ["Triple-height glass ceiling", "360° brand activation space", "LED wall installations", "Pop-up retail ready"]
+    }
+  ],
+  "eventTypes": [
+    "Brand Activation",
+    "Product Launch",
+    "Corporate Event",
+    "Concert & Performance",
+    "Fashion Show",
+    "Private Screening",
+    "Trade Show",
+    "Charity Gala"
+  ]
+}

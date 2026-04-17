@@ -1,0 +1,116 @@
+{
+  "name": "American Dream",
+  "tagline": "Where Retail Meets the Extraordinary",
+  "location": "1 American Dream Way, East Rutherford, NJ 07073",
+  "city": "East Rutherford",
+  "state": "New Jersey",
+  "gla": 3000000,
+  "glaUnit": "sq ft",
+  "annualVisitors": "40M+",
+  "parkingSpaces": 33000,
+  "totalTenants": 450,
+  "diningOptions": 100,
+  "entertainmentPct": 55,
+  "retailPct": 45,
+  "yearOpened": 2019,
+  "owner": "Triple Five Group",
+  "heroHeadline": "The Future of Destination Retail",
+  "heroSubheadline": "3 million square feet of immersive retail, dining, and entertainment — redefining what a mall can be.",
+  "stats": [
+    {
+      "id": "gla",
+      "value": 3,
+      "suffix": "M sq ft",
+      "label": "Gross Leasable Area",
+      "description": "One of the largest retail-entertainment complexes in North America",
+      "icon": "Building2"
+    },
+    {
+      "id": "visitors",
+      "value": 40,
+      "suffix": "M+",
+      "label": "Annual Visitors",
+      "description": "Drawing from the NYC metro area and beyond",
+      "icon": "Users"
+    },
+    {
+      "id": "tenants",
+      "value": 450,
+      "suffix": "+",
+      "label": "Retail Tenants",
+      "description": "From global luxury houses to beloved lifestyle brands",
+      "icon": "Store"
+    },
+    {
+      "id": "parking",
+      "value": 33000,
+      "suffix": "",
+      "label": "Parking Spaces",
+      "description": "Seamless access for every visitor",
+      "icon": "Car"
+    },
+    {
+      "id": "dining",
+      "value": 100,
+      "suffix": "+",
+      "label": "Dining Concepts",
+      "description": "Across 15+ cuisine categories",
+      "icon": "UtensilsCrossed"
+    },
+    {
+      "id": "revenue",
+      "value": 643,
+      "suffix": "M",
+      "prefix": "$",
+      "label": "Annual Revenue (2024)",
+      "description": "52% year-over-year growth trajectory",
+      "icon": "TrendingUp"
+    }
+  ],
+  "demographics": [
+    {
+      "radius": "10 miles",
+      "population": "4.2M",
+      "medianHHI": "$87,500",
+      "description": "Dense inner ring — Bergen, Hudson, Essex counties"
+    },
+    {
+      "radius": "25 miles",
+      "population": "12.8M",
+      "medianHHI": "$78,200",
+      "description": "Core NYC metro — Manhattan, Brooklyn, Queens, Westchester"
+    },
+    {
+      "radius": "50 miles",
+      "population": "22.5M",
+      "medianHHI": "$72,400",
+      "description": "Extended tri-state — entire NYC metro + CT + PA suburbs"
+    }
+  ],
+  "transport": [
+    {
+      "mode": "Highway",
+      "icon": "Car",
+      "detail": "NJ Turnpike exit directly adjacent",
+      "distance": "0.2 mi"
+    },
+    {
+      "mode": "Rail",
+      "icon": "Train",
+      "detail": "Meadowlands Station — NJ Transit",
+      "distance": "0.5 mi"
+    },
+    {
+      "mode": "Airport",
+      "icon": "Plane",
+      "detail": "Newark Liberty International (EWR)",
+      "distance": "12 mi"
+    },
+    {
+      "mode": "Bus",
+      "icon": "Bus",
+      "detail": "Multiple NJ Transit bus routes",
+      "distance": "On-site"
+    }
+  ]
+}

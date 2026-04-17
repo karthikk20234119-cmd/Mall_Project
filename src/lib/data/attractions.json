@@ -1,0 +1,106 @@
+{
+  "attractions": [
+    {
+      "id": "nickelodeon",
+      "name": "Nickelodeon Universe",
+      "tagline": "The Largest Indoor Theme Park in the Western Hemisphere",
+      "description": "Over 35 world-class rides and attractions spread across 8.5 acres of indoor excitement. From the record-breaking Shellraiser — a 122-foot tall, triple-launch roller coaster — to family-friendly favorites, every age finds their thrill.",
+      "stats": [
+        { "label": "Rides & Attractions", "value": "35+" },
+        { "label": "Indoor Acreage", "value": "8.5 acres" },
+        { "label": "Roller Coasters", "value": "7" },
+        { "label": "Annual Visitors", "value": "6M+" }
+      ],
+      "highlights": [
+        "Shellraiser — tallest & fastest indoor coaster",
+        "Nickelodeon character meet & greets year-round",
+        "Birthday party & group event packages",
+        "ADA accessible rides and sensory-friendly hours"
+      ],
+      "icon": "Ferris Wheel",
+      "colorAccent": "#ff6f00"
+    },
+    {
+      "id": "dreamworks",
+      "name": "DreamWorks Water Park",
+      "tagline": "North America's Largest Indoor Water Park",
+      "description": "An 8.5-acre indoor water park maintaining a comfortable 84°F year-round. With over 40 water slides, a 1.5-acre wave pool, and a world-class surf simulator, every visit feels like a tropical escape — in New Jersey.",
+      "stats": [
+        { "label": "Water Slides", "value": "40+" },
+        { "label": "Wave Pool", "value": "1.5 acres" },
+        { "label": "Temperature", "value": "84°F year-round" },
+        { "label": "Indoor Area", "value": "8.5 acres" }
+      ],
+      "highlights": [
+        "World's tallest indoor body slide",
+        "FlowRider surf simulator",
+        "Lazy river & cabana rentals",
+        "Shrek, Kung Fu Panda themed areas"
+      ],
+      "icon": "Waves",
+      "colorAccent": "#0ea5e9"
+    },
+    {
+      "id": "bigsnow",
+      "name": "Big SNOW American Dream",
+      "tagline": "North America's Only Indoor Real-Snow Ski Resort",
+      "description": "180,000 square feet of real snow, maintained at a crisp 28°F — regardless of the weather outside. The 16-story slope offers skiing, snowboarding, and snow tubing year-round. Equipment rental and lessons included.",
+      "stats": [
+        { "label": "Slope Height", "value": "16 stories" },
+        { "label": "Real Snow Area", "value": "180K sq ft" },
+        { "label": "Temperature", "value": "28°F always" },
+        { "label": "Trail Length", "value": "1,000 ft" }
+      ],
+      "highlights": [
+        "Only indoor real-snow resort in North America",
+        "Beginner through expert terrain",
+        "All equipment included with admission",
+        "Year-round operations regardless of weather"
+      ],
+      "icon": "Snowflake",
+      "colorAccent": "#38bdf8"
+    },
+    {
+      "id": "sealife",
+      "name": "SEA LIFE Aquarium",
+      "tagline": "Dive Into an Underwater Adventure",
+      "description": "An interactive aquarium experience featuring over 3,000 sea creatures across stunning themed exhibits. Walk through an ocean tunnel, touch starfish in rock pools, and come face-to-face with sharks and rays.",
+      "stats": [
+        { "label": "Sea Creatures", "value": "3,000+" },
+        { "label": "Themed Exhibits", "value": "15+" },
+        { "label": "Ocean Tunnel", "value": "200 ft" },
+        { "label": "Interactive Pools", "value": "5" }
+      ],
+      "highlights": [
+        "Walk-through ocean tunnel experience",
+        "Interactive touch pools",
+        "Behind-the-scenes marine experiences",
+        "Conservation education programs"
+      ],
+      "icon": "Fish",
+      "colorAccent": "#06b6d4"
+    },
+    {
+      "id": "dreamwheel",
+      "name": "Dream Wheel",
+      "tagline": "See the Skyline From 300 Feet",
+      "description": "A 300-foot observation wheel offering breathtaking panoramic views of the Manhattan skyline and the Meadowlands. Climate-controlled gondolas provide a comfortable ride with stunning photo opportunities at the apex.",
+      "stats": [
+        { "label": "Height", "value": "300 ft" },
+        { "label": "Gondolas", "value": "26" },
+        { "label": "Ride Duration", "value": "12 min" },
+        { "label": "Skyline Views", "value": "360°" }
+      ],
+      "highlights": [
+        "Manhattan skyline panoramic views",
+        "Climate-controlled glass gondolas",
+        "VIP private gondola experiences",
+        "Sunset & night ride packages"
+      ],
+      "icon": "Circle",
+      "colorAccent": "#a855f7"
+    }
+  ],
+  "totalAttractions": 15,
+  "differentiator": "No other shopping destination in North America combines this breadth of world-class entertainment under one roof."
+}
