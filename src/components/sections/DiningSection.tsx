@@ -55,6 +55,20 @@ export default function DiningSection() {
           </p>
         </div>
 
+        {/* Featured Dining Image */}
+        <div className="mb-16 relative h-[300px] md:h-[400px] rounded-2xl overflow-hidden border border-mise-gold/20 shadow-2xl shadow-mise-gold/5">
+          <img 
+            src="/assets/dining.png" 
+            alt="Elevated Dining Experience" 
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-mise-navy via-mise-navy/40 to-transparent" />
+          <div className="absolute bottom-6 left-6 md:bottom-10 md:left-10 z-10">
+            <span className="px-3 py-1 bg-mise-gold text-mise-navy text-xs font-bold uppercase tracking-wider rounded-full mb-3 inline-block">Featured</span>
+            <h3 className="text-2xl md:text-3xl font-display font-bold text-white">A Taste of Elegance</h3>
+          </div>
+        </div>
+
         {/* Stats Bar */}
         <div className="flex flex-wrap items-center justify-center gap-8 md:gap-16 mb-12">
           <div className="text-center">

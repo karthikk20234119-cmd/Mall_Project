@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import SectionWrapper from '@/components/ui/SectionWrapper';
 import AnimatedCounter from '@/components/ui/AnimatedCounter';
 import CTAButton from '@/components/ui/CTAButton';
@@ -30,6 +30,8 @@ const statDelayClasses = [
 const widthClasses = ['w-[33%]', 'w-[66%]', 'w-[99%]'];
 
 export default function WhySection() {
+  const [activeRing, setActiveRing] = useState<number | null>(null);
+
   return (
     <SectionWrapper id="why">
       <div className="section-container">
@@ -69,49 +71,84 @@ export default function WhySection() {
         <div className="grid lg:grid-cols-2 gap-10 mb-16">
           {/* SVG Catchment Map */}
           <div className="glass-card p-8 flex flex-col items-center justify-center">
-            <h3 className="text-xl font-display font-semibold text-mise-pearl mb-6">Catchment Area</h3>
+            <h3 className="text-xl font-display font-semibold text-mise-pearl mb-6">Interactive Catchment Area</h3>
             <div className="relative w-full max-w-md aspect-square">
               {/* Concentric rings */}
               <svg viewBox="0 0 400 400" className="w-full h-full">
-                {/* Outer ring - 50 miles */}
-                <circle cx="200" cy="200" r="180" fill="none" stroke="rgba(201, 168, 76, 0.1)" strokeWidth="1" strokeDasharray="8 4">
+                {/* Outer ring - 50 miles (Index 0) */}
+                <circle 
+                  cx="200" cy="200" r="180" fill="none" 
+                  stroke={activeRing === 0 || activeRing === null ? "rgba(201, 168, 76, 0.4)" : "rgba(201, 168, 76, 0.1)"} 
+                  strokeWidth={activeRing === 0 ? "2" : "1"} 
+                  strokeDasharray="8 4"
+                  className="transition-all duration-300 pointer-events-none"
+                >
                   <animate attributeName="r" values="175;180;175" dur="4s" repeatCount="indefinite" />
                 </circle>
-                <circle cx="200" cy="200" r="180" fill="rgba(201, 168, 76, 0.03)" />
+                <circle 
+                  cx="200" cy="200" r="180" 
+                  fill={activeRing === 0 ? "rgba(201, 168, 76, 0.1)" : "rgba(201, 168, 76, 0.03)"} 
+                  className="transition-all duration-300 cursor-pointer"
+                  onMouseEnter={() => setActiveRing(0)}
+                  onMouseLeave={() => setActiveRing(null)}
+                />
                 
-                {/* Mid ring - 25 miles */}
-                <circle cx="200" cy="200" r="120" fill="none" stroke="rgba(201, 168, 76, 0.2)" strokeWidth="1.5" strokeDasharray="6 3">
+                {/* Mid ring - 25 miles (Index 1) */}
+                <circle 
+                  cx="200" cy="200" r="120" fill="none" 
+                  stroke={activeRing === 1 || activeRing === null ? "rgba(201, 168, 76, 0.5)" : "rgba(201, 168, 76, 0.2)"} 
+                  strokeWidth={activeRing === 1 ? "2.5" : "1.5"} 
+                  strokeDasharray="6 3"
+                  className="transition-all duration-300 pointer-events-none"
+                >
                   <animate attributeName="r" values="117;120;117" dur="3s" repeatCount="indefinite" />
                 </circle>
-                <circle cx="200" cy="200" r="120" fill="rgba(201, 168, 76, 0.05)" />
+                <circle 
+                  cx="200" cy="200" r="120" 
+                  fill={activeRing === 1 ? "rgba(201, 168, 76, 0.15)" : "rgba(201, 168, 76, 0.05)"} 
+                  className="transition-all duration-300 cursor-pointer"
+                  onMouseEnter={() => setActiveRing(1)}
+                  onMouseLeave={() => setActiveRing(null)}
+                />
                 
-                {/* Inner ring - 10 miles */}
-                <circle cx="200" cy="200" r="60" fill="none" stroke="rgba(201, 168, 76, 0.4)" strokeWidth="2">
+                {/* Inner ring - 10 miles (Index 2) */}
+                <circle 
+                  cx="200" cy="200" r="60" fill="none" 
+                  stroke={activeRing === 2 || activeRing === null ? "rgba(201, 168, 76, 0.8)" : "rgba(201, 168, 76, 0.4)"} 
+                  strokeWidth={activeRing === 2 ? "3" : "2"}
+                  className="transition-all duration-300 pointer-events-none"
+                >
                   <animate attributeName="r" values="58;60;58" dur="2s" repeatCount="indefinite" />
                 </circle>
-                <circle cx="200" cy="200" r="60" fill="rgba(201, 168, 76, 0.08)" />
+                <circle 
+                  cx="200" cy="200" r="60" 
+                  fill={activeRing === 2 ? "rgba(201, 168, 76, 0.3)" : "rgba(201, 168, 76, 0.08)"} 
+                  className="transition-all duration-300 cursor-pointer"
+                  onMouseEnter={() => setActiveRing(2)}
+                  onMouseLeave={() => setActiveRing(null)}
+                />
                 
                 {/* Center pin */}
-                <circle cx="200" cy="200" r="8" fill="#c9a84c">
+                <circle cx="200" cy="200" r="8" fill="#c9a84c" className="pointer-events-none">
                   <animate attributeName="r" values="7;9;7" dur="1.5s" repeatCount="indefinite" />
                 </circle>
-                <circle cx="200" cy="200" r="4" fill="#ffffff" />
+                <circle cx="200" cy="200" r="4" fill="#ffffff" className="pointer-events-none" />
 
                 {/* Labels */}
-                <text x="200" y="48" textAnchor="middle" fill="#64748b" fontSize="11" fontFamily="Inter">50-mile radius</text>
-                <text x="200" y="100" textAnchor="middle" fill="#64748b" fontSize="11" fontFamily="Inter">25-mile radius</text>
-                <text x="200" y="160" textAnchor="middle" fill="#a68a3a" fontSize="11" fontFamily="Inter">10-mile radius</text>
+                <text x="200" y="48" textAnchor="middle" fill={activeRing === 0 ? "#c9a84c" : "#64748b"} fontSize="11" fontFamily="Inter" className="transition-colors duration-300 pointer-events-none font-medium">50-mile radius</text>
+                <text x="200" y="100" textAnchor="middle" fill={activeRing === 1 ? "#c9a84c" : "#64748b"} fontSize="11" fontFamily="Inter" className="transition-colors duration-300 pointer-events-none font-medium">25-mile radius</text>
+                <text x="200" y="160" textAnchor="middle" fill={activeRing === 2 ? "#c9a84c" : "#a68a3a"} fontSize="11" fontFamily="Inter" className="transition-colors duration-300 pointer-events-none font-medium">10-mile radius</text>
 
                 {/* Location markers */}
-                <g transform="translate(280, 150)">
+                <g transform="translate(280, 150)" className="pointer-events-none">
                   <circle r="4" fill="#94a3b8" />
                   <text x="10" y="4" fill="#475569" fontSize="10" fontFamily="Inter">NYC</text>
                 </g>
-                <g transform="translate(160, 240)">
+                <g transform="translate(160, 240)" className="pointer-events-none">
                   <circle r="3" fill="#94a3b8" />
                   <text x="8" y="4" fill="#475569" fontSize="9" fontFamily="Inter">Newark</text>
                 </g>
-                <g transform="translate(310, 100)">
+                <g transform="translate(310, 100)" className="pointer-events-none">
                   <circle r="3" fill="#94a3b8" />
                   <text x="8" y="4" fill="#475569" fontSize="9" fontFamily="Inter">Stamford</text>
                 </g>
@@ -123,20 +160,25 @@ export default function WhySection() {
           <div className="space-y-4">
             <h3 className="text-xl font-display font-semibold text-mise-pearl mb-6">Demographic Reach</h3>
             {propertyData.demographics.map((ring, i) => (
-              <div key={i} className="glass-card glass-card-hover p-6">
+              <div 
+                key={i} 
+                className={`glass-card p-6 transition-all duration-300 cursor-pointer ${activeRing === i ? 'border-mise-gold/50 bg-mise-gold/5 transform scale-[1.02]' : 'hover:border-mise-gold/30 hover:bg-white/5'}`}
+                onMouseEnter={() => setActiveRing(i)}
+                onMouseLeave={() => setActiveRing(null)}
+              >
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-3">
-                    <div className={`w-3 h-3 rounded-full ${i === 0 ? 'bg-mise-gold' : i === 1 ? 'bg-mise-gold-light' : 'bg-mise-gold-dark'}`} />
+                    <div className={`w-3 h-3 rounded-full ${i === 0 ? 'bg-mise-gold' : i === 1 ? 'bg-mise-gold-light' : 'bg-mise-gold-dark'} ${activeRing === i ? 'animate-pulse' : ''}`} />
                     <span className="font-semibold text-mise-pearl">{ring.radius}</span>
                   </div>
-                  <span className="text-mise-gold font-display font-bold text-xl">{ring.population}</span>
+                  <span className={`font-display font-bold text-xl transition-colors ${activeRing === i ? 'text-mise-gold-light' : 'text-mise-gold'}`}>{ring.population}</span>
                 </div>
                 <div className="flex items-center justify-between text-sm">
                   <span className="text-mise-slate">{ring.description}</span>
                   <span className="text-mise-gold/70 font-medium">HHI {ring.medianHHI}</span>
                 </div>
                 {/* Progress bar */}
-                <div className="mt-3 h-1.5 bg-mise-navy-mid rounded-full overflow-hidden border border-slate-200">
+                <div className="mt-3 h-1.5 bg-mise-navy-mid rounded-full overflow-hidden border border-slate-200/10">
                   <div
                     className={`h-full rounded-full bg-gradient-to-r from-mise-gold to-mise-gold-light transition-all duration-1000 ${widthClasses[i % widthClasses.length]}`}
                   />

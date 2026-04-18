@@ -28,11 +28,26 @@ export default function EventsSection() {
     message: '',
   });
 
+  const [step, setStep] = useState(1);
+  const totalSteps = 3;
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (step < totalSteps) {
+      setStep(step + 1);
+      return;
+    }
     // Optimistic submit — no backend required for demo
     setFormSubmitted(true);
-    setTimeout(() => setFormSubmitted(false), 5000);
+    setTimeout(() => {
+      setFormSubmitted(false);
+      setStep(1);
+      setFormData({ name: '', email: '', company: '', eventType: '', attendance: '', message: '' });
+    }, 5000);
+  };
+
+  const handlePrev = () => {
+    if (step > 1) setStep(step - 1);
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
@@ -137,14 +152,26 @@ export default function EventsSection() {
           </div>
         </div>
 
-        {/* Booking Form */}
+        {/* Booking Form Wizard */}
         <div className="max-w-2xl mx-auto">
-          <div className="glass-card p-8 md:p-12">
-            <div className="text-center mb-8">
+          <div className="glass-card p-8 md:p-12 relative overflow-hidden">
+            {/* Step Progress Bar */}
+            {!formSubmitted && (
+              <div className="absolute top-0 left-0 h-1 bg-mise-navy-mid w-full">
+                <div 
+                  className="h-full bg-gradient-to-r from-mise-gold to-mise-gold-light transition-all duration-500 ease-out" 
+                  style={{ width: `${(step / totalSteps) * 100}%` }}
+                />
+              </div>
+            )}
+
+            <div className="text-center mb-8 mt-2">
               <Calendar className="w-8 h-8 text-mise-gold mx-auto mb-3" />
               <h3 className="text-2xl font-display font-bold text-mise-pearl">Book Your Event</h3>
               <p className="text-mise-slate text-sm mt-2">
-                Tell us about your vision and our events team will craft the perfect activation.
+                {formSubmitted 
+                  ? "We've received your request." 
+                  : `Step ${step} of ${totalSteps} — Let's craft the perfect activation.`}
               </p>
             </div>
 
@@ -157,97 +184,125 @@ export default function EventsSection() {
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
-                <div className="grid md:grid-cols-2 gap-5">
-                  <div>
-                    <label htmlFor="name" className="block text-mise-slate text-sm mb-2">Full Name *</label>
-                    <input
-                      id="name"
-                      name="name"
-                      type="text"
-                      required
-                      value={formData.name}
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 bg-mise-navy-mid border border-mise-gold/10 rounded-xl text-mise-pearl text-sm placeholder:text-mise-slate/50 focus:outline-none focus:border-mise-gold/50 focus:ring-1 focus:ring-mise-gold/20 transition-all"
-                      placeholder="Your name"
-                    />
+              <form onSubmit={handleSubmit} className="space-y-6 relative min-h-[280px]">
+                {/* Step 1: Contact Info */}
+                <div className={`transition-all duration-500 absolute w-full ${step === 1 ? 'opacity-100 translate-x-0 z-10' : 'opacity-0 -translate-x-10 pointer-events-none'}`}>
+                  <div className="space-y-5">
+                    <div className="grid md:grid-cols-2 gap-5">
+                      <div>
+                        <label htmlFor="name" className="block text-mise-slate text-sm mb-2">Full Name *</label>
+                        <input
+                          id="name"
+                          name="name"
+                          type="text"
+                          required={step === 1}
+                          value={formData.name}
+                          onChange={handleChange}
+                          className="w-full px-4 py-3 bg-mise-navy-mid border border-mise-gold/10 rounded-xl text-mise-pearl text-sm placeholder:text-mise-slate/50 focus:outline-none focus:border-mise-gold/50 focus:ring-1 focus:ring-mise-gold/20 transition-all"
+                          placeholder="Your name"
+                        />
+                      </div>
+                      <div>
+                        <label htmlFor="email" className="block text-mise-slate text-sm mb-2">Email *</label>
+                        <input
+                          id="email"
+                          name="email"
+                          type="email"
+                          required={step === 1}
+                          value={formData.email}
+                          onChange={handleChange}
+                          className="w-full px-4 py-3 bg-mise-navy-mid border border-mise-gold/10 rounded-xl text-mise-pearl text-sm placeholder:text-mise-slate/50 focus:outline-none focus:border-mise-gold/50 focus:ring-1 focus:ring-mise-gold/20 transition-all"
+                          placeholder="you@company.com"
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label htmlFor="company" className="block text-mise-slate text-sm mb-2">Company / Brand</label>
+                      <input
+                        id="company"
+                        name="company"
+                        type="text"
+                        value={formData.company}
+                        onChange={handleChange}
+                        className="w-full px-4 py-3 bg-mise-navy-mid border border-mise-gold/10 rounded-xl text-mise-pearl text-sm placeholder:text-mise-slate/50 focus:outline-none focus:border-mise-gold/50 focus:ring-1 focus:ring-mise-gold/20 transition-all"
+                        placeholder="Company name"
+                      />
+                    </div>
                   </div>
+                </div>
+
+                {/* Step 2: Event Details */}
+                <div className={`transition-all duration-500 absolute w-full ${step === 2 ? 'opacity-100 translate-x-0 z-10' : step < 2 ? 'opacity-0 translate-x-10 pointer-events-none' : 'opacity-0 -translate-x-10 pointer-events-none'}`}>
+                  <div className="space-y-5">
+                    <div>
+                      <label htmlFor="eventType" className="block text-mise-slate text-sm mb-2">Event Type *</label>
+                      <select
+                        id="eventType"
+                        name="eventType"
+                        required={step === 2}
+                        value={formData.eventType}
+                        onChange={handleChange}
+                        className="w-full px-4 py-3 bg-mise-navy-mid border border-mise-gold/10 rounded-xl text-mise-pearl text-sm focus:outline-none focus:border-mise-gold/50 focus:ring-1 focus:ring-mise-gold/20 transition-all appearance-none"
+                      >
+                        <option value="">Select type...</option>
+                        {eventsData.eventTypes.map((type) => (
+                          <option key={type} value={type}>{type}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label htmlFor="attendance" className="block text-mise-slate text-sm mb-2">Expected Attendance</label>
+                      <input
+                        id="attendance"
+                        name="attendance"
+                        type="text"
+                        value={formData.attendance}
+                        onChange={handleChange}
+                        className="w-full px-4 py-3 bg-mise-navy-mid border border-mise-gold/10 rounded-xl text-mise-pearl text-sm placeholder:text-mise-slate/50 focus:outline-none focus:border-mise-gold/50 focus:ring-1 focus:ring-mise-gold/20 transition-all"
+                        placeholder="e.g. 500-1000"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Step 3: Vision */}
+                <div className={`transition-all duration-500 absolute w-full ${step === 3 ? 'opacity-100 translate-x-0 z-10' : 'opacity-0 translate-x-10 pointer-events-none'}`}>
                   <div>
-                    <label htmlFor="email" className="block text-mise-slate text-sm mb-2">Email *</label>
-                    <input
-                      id="email"
-                      name="email"
-                      type="email"
-                      required
-                      value={formData.email}
+                    <label htmlFor="message" className="block text-mise-slate text-sm mb-2">Tell Us About Your Vision</label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      rows={5}
+                      value={formData.message}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 bg-mise-navy-mid border border-mise-gold/10 rounded-xl text-mise-pearl text-sm placeholder:text-mise-slate/50 focus:outline-none focus:border-mise-gold/50 focus:ring-1 focus:ring-mise-gold/20 transition-all"
-                      placeholder="you@company.com"
+                      className="w-full px-4 py-3 bg-mise-navy-mid border border-mise-gold/10 rounded-xl text-mise-pearl text-sm placeholder:text-mise-slate/50 focus:outline-none focus:border-mise-gold/50 focus:ring-1 focus:ring-mise-gold/20 transition-all resize-none"
+                      placeholder="Describe your event concept, preferred dates, and any special requirements..."
                     />
                   </div>
                 </div>
 
-                <div className="grid md:grid-cols-2 gap-5">
-                  <div>
-                    <label htmlFor="company" className="block text-mise-slate text-sm mb-2">Company / Brand</label>
-                    <input
-                      id="company"
-                      name="company"
-                      type="text"
-                      value={formData.company}
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 bg-mise-navy-mid border border-mise-gold/10 rounded-xl text-mise-pearl text-sm placeholder:text-mise-slate/50 focus:outline-none focus:border-mise-gold/50 focus:ring-1 focus:ring-mise-gold/20 transition-all"
-                      placeholder="Company name"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="eventType" className="block text-mise-slate text-sm mb-2">Event Type *</label>
-                    <select
-                      id="eventType"
-                      name="eventType"
-                      required
-                      value={formData.eventType}
-                      onChange={handleChange}
-                      className="w-full px-4 py-3 bg-mise-navy-mid border border-mise-gold/10 rounded-xl text-mise-pearl text-sm focus:outline-none focus:border-mise-gold/50 focus:ring-1 focus:ring-mise-gold/20 transition-all appearance-none"
+                {/* Navigation Buttons */}
+                <div className="pt-64 sm:pt-60 flex gap-3">
+                  {step > 1 && (
+                    <button
+                      type="button"
+                      onClick={handlePrev}
+                      className="px-6 py-3 border border-mise-gold/30 text-mise-gold font-medium rounded-xl hover:bg-mise-gold/10 transition-colors"
                     >
-                      <option value="">Select type...</option>
-                      {eventsData.eventTypes.map((type) => (
-                        <option key={type} value={type}>{type}</option>
-                      ))}
-                    </select>
-                  </div>
+                      Back
+                    </button>
+                  )}
+                  <CTAButton type="submit" size="lg" className="flex-1 justify-center" icon={false}>
+                    {step === totalSteps ? (
+                      <>
+                        <Send className="w-4 h-4 mr-2 inline-block" />
+                        Submit Event Inquiry
+                      </>
+                    ) : (
+                      'Continue'
+                    )}
+                  </CTAButton>
                 </div>
-
-                <div>
-                  <label htmlFor="attendance" className="block text-mise-slate text-sm mb-2">Expected Attendance</label>
-                  <input
-                    id="attendance"
-                    name="attendance"
-                    type="text"
-                    value={formData.attendance}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 bg-mise-navy-mid border border-mise-gold/10 rounded-xl text-mise-pearl text-sm placeholder:text-mise-slate/50 focus:outline-none focus:border-mise-gold/50 focus:ring-1 focus:ring-mise-gold/20 transition-all"
-                    placeholder="e.g. 500-1000"
-                  />
-                </div>
-
-                <div>
-                  <label htmlFor="message" className="block text-mise-slate text-sm mb-2">Tell Us About Your Vision</label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows={4}
-                    value={formData.message}
-                    onChange={handleChange}
-                    className="w-full px-4 py-3 bg-mise-navy-mid border border-mise-gold/10 rounded-xl text-mise-pearl text-sm placeholder:text-mise-slate/50 focus:outline-none focus:border-mise-gold/50 focus:ring-1 focus:ring-mise-gold/20 transition-all resize-none"
-                    placeholder="Describe your event concept, preferred dates, and any special requirements..."
-                  />
-                </div>
-
-                <CTAButton type="submit" size="lg" className="w-full" icon={false}>
-                  <Send className="w-4 h-4" />
-                  Submit Event Inquiry
-                </CTAButton>
               </form>
             )}
           </div>

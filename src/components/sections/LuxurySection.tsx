@@ -92,9 +92,29 @@ export default function LuxurySection() {
                   activeSlide === i ? 'opacity-100 relative' : 'opacity-0 absolute inset-0'
                 }`}
               >
-                <div className={`relative bg-gradient-to-br ${slide.accent} p-10 md:p-16 lg:p-20 rounded-2xl border border-mise-gold/10`}>
+                <div className={`relative bg-gradient-to-br ${slide.accent} p-10 md:p-16 lg:p-20 rounded-2xl border border-mise-gold/10 overflow-hidden`}>
+                  {/* Ambient Video Background */}
+                  {activeSlide === i && (
+                    <video
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      className="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-luminosity"
+                    >
+                      <source src="https://storage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4" type="video/mp4" />
+                    </video>
+                  )}
+
+                  {/* Background Image Overlay */}
+                  <img 
+                    src="/assets/luxury_wing.png" 
+                    alt="Luxury Shopping Wing" 
+                    className="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-overlay"
+                  />
+                  
                   {/* Background decoration */}
-                  <div className="absolute top-6 right-6 text-mise-gold/10">
+                  <div className="absolute top-6 right-6 text-mise-gold/10 z-0">
                     {slide.icon && React.cloneElement(slide.icon as React.ReactElement, { className: 'w-32 h-32' })}
                   </div>
                   

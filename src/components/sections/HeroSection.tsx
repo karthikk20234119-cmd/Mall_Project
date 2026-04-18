@@ -53,9 +53,28 @@ export default function HeroSection() {
   return (
     <section ref={heroRef} id="hero" className="relative h-screen min-h-[700px] flex items-center justify-center overflow-hidden">
       {/* Animated Background */}
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 bg-mise-navy-dark">
+        {/* Cinematic Video Loop */}
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          poster="/assets/hero_bg.png"
+          className="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-luminosity"
+        >
+          <source src="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" type="video/mp4" />
+        </video>
+
+        {/* Hero Background Image (Fallback/Poster) */}
+        <img 
+          src="/assets/hero_bg.png" 
+          alt="American Dream Mall" 
+          className="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-overlay hidden md:block"
+        />
+        
         {/* Gradient base */}
-        <div className="absolute inset-0 bg-gradient-to-br from-mise-navy via-mise-navy-mid to-mise-navy-light" />
+        <div className="absolute inset-0 bg-gradient-to-br from-mise-navy/80 via-mise-navy-mid/80 to-mise-navy-light/80" />
         
         {/* Animated gradient orbs */}
         <div

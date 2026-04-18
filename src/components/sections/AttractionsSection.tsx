@@ -104,8 +104,30 @@ export default function AttractionsSection() {
             <div
               className={`relative p-8 md:p-12 lg:p-16 ${bgAccentClasses[activeAttraction.id] || ''}`}
             >
+              {/* Active Attraction Video Loop */}
+              <video
+                key={activeAttraction.id}
+                autoPlay
+                muted
+                loop
+                playsInline
+                poster="/assets/attractions.png"
+                className="absolute inset-0 w-full h-full object-cover opacity-20 mix-blend-luminosity z-0"
+              >
+                <source src="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4" type="video/mp4" />
+              </video>
+
+              {/* Background Image Overlay (Fallback) */}
+              <div className="absolute inset-0 opacity-10 mix-blend-overlay z-0">
+                <img 
+                  src="/assets/attractions.png" 
+                  alt="Entertainment Theme Park" 
+                  className="w-full h-full object-cover" 
+                />
+              </div>
+
               {/* Background icon */}
-              <div className="absolute top-6 right-6 opacity-5">
+              <div className="absolute top-6 right-6 opacity-5 z-0">
                 {tabIcons[activeAttraction.id] &&
                   React.cloneElement(tabIcons[activeAttraction.id] as React.ReactElement, {
                     className: 'w-40 h-40',
