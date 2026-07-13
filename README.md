@@ -36,15 +36,21 @@
 
 ### Custom Documentation Details
 
-# MISE — Mall Interactive Sales Experience
+## 📋 Table of Contents
+- [📖 About the Project](#-about-the-project)
+- [✨ Key Features](#-key-features)
+- [🛠️ Tech Stack & Dependencies](#-tech-stack--dependencies)
+- [⚙️ Getting Started & Installation](#️-getting-started--installation)
+- [📂 Project Directory Structure](#-project-directory-structure)
+- [🖼️ Visuals & Screenshots](#-visuals--screenshots)
+- [🚀 Future Roadmap](#-future-roadmap)
+- [🤝 Contributing Guidelines](#-contributing-guidelines)
+- [📄 License](#-license)
+- [👤 Author & Contact](#-author--contact)
 
-> A cinematic, interactive sales tool for **American Dream Mall** (East Rutherford, NJ) — replacing fragmented pitch materials with a single, self-contained web experience.
+## 📖 About the Project
 
-![License](https://img.shields.io/badge/license-MIT-gold)
-![Next.js](https://img.shields.io/badge/Next.js-14-black)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.3-blue)
-
----
+### Custom Documentation Details
 
 ## 🏗️ Tech Stack
 
@@ -61,21 +67,6 @@
 ## 🚀 Quick Start
 
 ```bash
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-
-# Build for production (static export)
-npm run build
-
-# Preview production build
-npx serve out
-```
-
-Open [http://localhost:3000](http://localhost:3000) to view the application.
-
 ## 📐 Architecture
 
 MISE is a **static single-page application** with zero backend dependencies at runtime. All data is bundled as JSON at build time.
@@ -171,7 +162,107 @@ src/
 
 MIT — Built as a screening assignment for Liat AI.
 
-# Mall_Project
+## 🛠️ Tech Stack & Dependencies
+*   **Language**: Node.js/JavaScript/TypeScript
+*   **Framework/Platform**: Next.js
+
+### 📦 Key Dependencies
+- `@gsap/react`
+- `chart.js`
+- `gsap`
+- `lucide-react`
+- `next`
+- `react`
+- `react-chartjs-2`
+- `react-dom`
+
+
+## ⚙️ Getting Started & Installation
+
+### 📋 Prerequisites
+Ensure you have the runtime environment and managers installed for **Node.js/JavaScript/TypeScript**:
+*   For JS/TS: **Node.js (v18+) & NPM**
+*   For Python: **Python 3.10+ & pip**
+*   For Flutter: **Flutter SDK**
+*   For C#/.NET: **.NET SDK (v6.0+)**
+
+### 💻 Installation Walkthrough
+
+1. Clone the repository to your local workspace:
+   ```bash
+   git clone https://github.com/karthikk20234119-cmd/Mall_Project.git
+   ```
+2. Navigate into the project folder:
+   ```bash
+   cd Mall Interative
+   ```
+3. Initialize the development environment and install dependencies:
+   * **NodeJS**: `npm install`
+   * **Python**: `pip install -r requirements.txt` (or activate your virtual environment first)
+   * **Flutter**: `flutter pub get`
+   * **.NET**: `dotnet restore`
+
+4. Launch the application / script:
+   * **NodeJS Dev Server**: `npm run dev`
+   * **Python Core Script**: `python main.py` or `python app.py`
+   * **FastAPI Server**: `uvicorn main:app --reload`
+   * **Flutter Application**: `flutter run`
+   * **.NET Core Solution**: `dotnet run`
+
+## 📂 Project Directory Structure
+```text
+├── .eslintrc.json
+├── .gitignore
+├── .next/
+│   ├── app-build-manifest.json
+│   ├── build-manifest.json
+│   ├── cache/
+│   ├── package.json
+│   ├── react-loadable-manifest.json
+│   ├── server/
+│   ├── static/
+│   ├── trace
+│   └── types/
+├── MISE_Project_Planning.md
+├── README.md
+├── copy_assets.js
+├── fix_npm.ps1
+├── next-env.d.ts
+├── next.config.js
+├── package-lock.json
+├── package.json
+├── postcss.config.js
+└── ... and more items
+```
+
+## 🖼️ Visuals & Screenshots
+> [!NOTE]
+> *A visual walkthrough, screenshots, or design architecture diagram of the system will be showcased below.*
+
+<div align="center">
+  <img src="https://via.placeholder.com/800x400.png?text=Application+Screenshot+Placeholder" alt="App Showcase" width="800"/>
+</div>
+
+## 🚀 Future Roadmap
+- [ ] Add comprehensive suite of unit and integration tests.
+- [ ] Establish automated CI/CD pipelines via GitHub Actions.
+- [ ] Optimize containerization structure with Docker multi-stage builds.
+- [ ] Enhance documentation with API specifications (Swagger/OpenAPI if applicable).
+
+## 🤝 Contributing Guidelines
+Contributions are welcome! If you would like to submit bug fixes, feature requests, or improvements:
+1. Fork the Project repository.
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`).
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`).
+4. Push to the Branch (`git push origin feature/AmazingFeature`).
+5. Open a Pull Request.
+
+## 📄 License
+Distributed under the **MIT License**. See the `LICENSE` file for more details.
+
+## 👤 Author & Contact
+*   **Developer**: [karthikk20234119-cmd](https://github.com/karthikk20234119-cmd)
+*   **GitHub Link**: [https://github.com/karthikk20234119-cmd](https://github.com/karthikk20234119-cmd)
 
 Designed with modern development practices in mind, this repository showcases a clean implementation optimized for scalability and readability.
 
